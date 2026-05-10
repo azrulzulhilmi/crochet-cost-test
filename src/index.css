@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/*
+  DESIGN SYSTEM: "Dimension" — Deep-space command center
+  ─────────────────────────────────────────────────────────
+  This file sets up the dark, immersive color palette from DESIGN.md.
+  All tokens become usable as Tailwind classes:
+    --color-midnight-base  →  bg-midnight-base, text-midnight-base
+    --color-ghost-white    →  text-ghost-white
+    etc.
+*/
+
+/* ── Dimension theme tokens ── */
+@theme {
+  /* Fonts — DM Sans for body, Inter as Geist substitute for headings */
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Core palette from DESIGN.md ── */
+  --color-midnight-base: #0a0a0a;     /* Page canvas, deepest background */
+  --color-storm-gray: #161616;        /* Card surfaces, elevated elements */
+  --color-gunmetal: #282828;          /* Borders, subtle strokes */
+  --color-slate-text: #686868;        /* Secondary text, helper text */
+  --color-ash-text: #b2b2b2;         /* Tertiary text, subtle labels */
+  --color-silver-whisper: #c2c2c2;   /* Placeholder text */
+  --color-ghost-white: #e5e5e5;      /* Primary body text, hairline borders */
+  --color-canvas-white: #ffffff;     /* Active text, primary button fills */
+  --color-interactive-glow: #6b62f2; /* Accent purple for decorative elements */
+
+  /* ── Functional colors (kept from the app, adapted to dark theme) ── */
+  --color-pending: #f87171;           /* Warm red for pending items */
+  --color-pending-surface: rgba(248, 113, 113, 0.1);  /* Translucent red bg */
+  --color-settled: #4ade80;           /* Soft green for settled items */
+  --color-settled-surface: rgba(74, 222, 128, 0.08);   /* Translucent green bg */
+
+  /* ── Surfaces from DESIGN.md ── */
+  --color-surface-translucent: rgba(0, 0, 0, 0.2);
+  --color-surface-overlay: rgba(212, 212, 212, 0.1);
+
+  /* ── Border radius from DESIGN.md ── */
+  --radius-cards: 24px;
+  --radius-buttons: 9999px;
+  --radius-callouts: 10px;
+}
+
+/* ── Base resets ── */
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-midnight-base);
+    color: var(--color-ghost-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
